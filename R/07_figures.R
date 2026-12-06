@@ -25,7 +25,7 @@ draw_flow <- function(d) {
       arrow = grid::arrow(length = grid::unit(1.6, "mm"), type = "open"), gp = grid::gpar(col = "#4B5563", lwd = .7)
     )
   }
-  # Screening counts from Figure 1.
+  # Figure 1.
   stopifnot(363 - 52 == 311, 22 + 17 + 13 == 52, 311 - 28 - 4 == 279, 279 - 53 == nrow(d))
   box("Patients aged >=80 years with documented AF\nreceiving oral anticoagulation at admission\n(n = 363)", .35, .91, .53, .11)
   arrow(.35, .855, .35, .725)
