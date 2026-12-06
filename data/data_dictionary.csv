@@ -1,0 +1,74 @@
+variable,definition,type,unit,coding_or_levels,required_input,origin
+study_record_id,Unique pseudonymous research record key,character,none,Unique non-empty string,yes,input
+age_years,Age at admission,numeric,years,At least 80,yes,input
+sex_code,Recorded sex,integer,none,1 male; 2 female,yes,input
+weight_kg,Actual admission body weight used at both assessments,numeric,kg,Positive,yes,input
+height_cm,Recorded height,numeric,cm,Positive; non-missing,yes,input
+bmi_source,Recorded body mass index,numeric,kg/m2,Positive; used for baseline summaries,yes,input
+v112_dh_creatinin_mcmol_l,Admission serum creatinine,numeric,µmol/L,Positive; first within 24 hours of admission,yes,input
+creatinine_discharge_umol_l,Serum creatinine closest to discharge prescription,numeric,µmol/L,Positive; measured in preceding 24 hours,yes,input
+anticoagulant_drug_source_recorded,Source-recorded pre-admission DOAC active ingredient,character,none,apixaban; dabigatran; edoxaban; rivaroxaban,yes,input
+anticoagulant_dose_source_recorded,Source-recorded pre-admission strength per administration,numeric,mg,Positive,yes,input
+anticoagulant_doses_per_day,Pre-admission administrations per day,numeric,administrations/day,Recorded frequency; not guideline-assigned,yes,input
+anticoagulant_drug_discharge_final,Final discharge DOAC active ingredient,character,none,apixaban; dabigatran; edoxaban; rivaroxaban; blank only if nonpaired,yes,input
+anticoagulant_dose_discharge,Discharge strength per administration,numeric,mg,Positive in paired cohort; otherwise may be blank,yes,input
+anticoagulant_doses_per_day_discharge,Discharge administrations per day,numeric,administrations/day,Required in paired cohort; otherwise may be blank,yes,input
+paired_doac_cohort_flag,Evaluable DOAC regimens at both time points,integer,none,1 paired; 0 nonpaired,yes,input
+doac_discharge_strategy,Observed discharge treatment pathway,character,none,continued_same_doac; switched_to_other_doac; switched_to_vka; stopped_doac_at_discharge,yes,input
+admission_prescription_source,Source of admission regimen ascertainment,character,none,Đơn BV Bạch Mai; Đơn tuyến dưới; Đơn nhớ lại,yes,input
+v090_cl_thoi_gian_nam_vien_ngay,Hospital length of stay,numeric,days,Non-negative,yes,input
+hemoglobin_g_per_l,Admission haemoglobin,numeric,g/L,Used to derive anaemia,yes,input
+pulse_bpm,Admission heart rate,numeric,beats/min,Recorded measurement,yes,input
+systolic_bp_mmhg,Admission systolic blood pressure,numeric,mm Hg,Recorded measurement,yes,input
+af_type,Atrial fibrillation subtype,character,none,kich_phat paroxysmal; dai_dang persistent; dai_dang_keo_dai long-standing persistent; vinh_vien permanent,yes,input
+v080_cb_muc_o_trieu_chung_rung_nhi,Recorded EHRA symptom class,integer,none,1 I; 2 IIa; 3 IIb; 4 III; 5 IV,yes,input
+v022_v_suy_tim,Heart failure,integer,none,0 no; 1 yes,yes,input
+v021_u_tang_huyet_ap,Hypertension,integer,none,0 no; 1 yes,yes,input
+v023_w_benh_m_vanh,Coronary artery disease,integer,none,0 no; 1 yes,yes,input
+v024_x_benh_m_ngoai_vi,Peripheral arterial disease,integer,none,0 no; 1 yes,yes,input
+v039_am_ai_thao_uong,Diabetes mellitus,integer,none,0 no; 1 yes,yes,input
+v025_y_ot_quy_nao_tia,History of stroke or transient ischaemic attack,integer,none,0 no; 1 yes,yes,input
+v026_z_tien_su_tac_mach,History of systemic embolism,integer,none,0 no; 1 yes,yes,input
+v027_aa_tien_su_xuat_huyet,History of bleeding,integer,none,0 no; 1 yes,yes,input
+v045_as_benh_than_man,Chronic kidney disease,integer,none,0 no; 1 yes,yes,input
+v036_aj_roi_loan_mo_mau,Dyslipidaemia,integer,none,0 no; 1 yes,yes,input
+v044_ar_benh_phoi_man_tinh_hen_copd_gian_phe_quan,Chronic pulmonary disease,integer,none,0 no; 1 yes,yes,input
+v042_ap_cuong_giap,Hyperthyroidism,integer,none,0 no; 1 yes,yes,input
+v043_aq_suy_giap,Hypothyroidism,integer,none,0 no; 1 yes,yes,input
+v105_da_so_luong_tieu_cau_g_l,Admission platelet count,numeric,10^9/L,Recorded measurement,yes,input
+v145_eo_uong_kinh_nhi_trai,Left atrial diameter,numeric,mm,Recorded measurement,yes,input
+lvef_percent,Left ventricular ejection fraction,numeric,percent,Recorded measurement,yes,input
+cha2ds2_va_recalculated,Locked recalculated CHA2DS2-VA score,numeric,points,Score from the prepared clinical dataset,yes,input
+v065_bm_suy_than_cap,Documented acute kidney injury,integer,none,0 no; 1 yes,yes,input
+crcl_cg_admission_ml_min,Previously calculated admission CrCl consistency check,numeric,mL/min,Optional; compared with independently recalculated CrCl,no,input
+crcl_cg_discharge_ml_min,Previously calculated discharge CrCl consistency check,numeric,mL/min,Optional; compared with independently recalculated CrCl,no,input
+female,Recorded female sex,logical,none,sex_code equals 2,no,derived
+crcl_admission,Unrounded admission Cockcroft-Gault CrCl,numeric,mL/min,Actual admission weight; creatinine divided by 88.4; female factor 0.85,no,derived
+crcl_discharge,Unrounded discharge Cockcroft-Gault CrCl,numeric,mL/min,Admission weight and discharge creatinine,no,derived
+crcl_category_admission,Admission descriptive CrCl stratum,factor,mL/min,<15; 15 to <30; 30 to <50; >=50,no,derived
+crcl_category_discharge,Discharge descriptive CrCl stratum,factor,mL/min,<15; 15 to <30; 30 to <50; >=50,no,derived
+bsa_m2,Mosteller body surface area,numeric,m2,sqrt(height_cm*weight_kg/3600),no,derived
+egfr_indexed_admission,2021 CKD-EPI creatinine eGFR at admission,numeric,mL/min/1.73m2,Age/sex-specific creatinine equation,no,derived
+egfr_indexed_discharge,2021 CKD-EPI creatinine eGFR at discharge,numeric,mL/min/1.73m2,Discharge serum creatinine,no,derived
+egfr_absolute_admission,Absolute admission eGFR for sensitivity classification,numeric,mL/min,Indexed eGFR times BSA divided by 1.73,no,derived
+egfr_absolute_discharge,Absolute discharge eGFR for sensitivity classification,numeric,mL/min,Indexed eGFR times BSA divided by 1.73,no,derived
+weight_le_60,Body weight at or below 60 kg,logical,none,weight_kg <=60,no,derived
+anaemia,Sex-specific anaemia criterion,logical,none,Haemoglobin <130 g/L in men or <120 g/L in women,no,derived
+vascular_disease,Coronary or peripheral vascular disease,logical,none,Either corresponding indicator equals 1,no,derived
+stroke_tia_embolism,History of stroke/TIA/systemic embolism,logical,none,Either corresponding history indicator equals 1,no,derived
+thyroid_disease,Hyperthyroidism or hypothyroidism,logical,none,Either corresponding indicator equals 1,no,derived
+admission_source,English admission regimen source,character,none,Study-centre prescription; External-facility prescription; Recall-based medication history,no,derived
+paired,Paired analysis membership,logical,none,paired_doac_cohort_flag equals 1,no,derived
+discharge_strategy,Three mutually exclusive discharge pathways,character,none,Continued DOAC; Switched to VKA; No OAC documented,no,derived
+admission_status,Four-level admission regimen state,character,none,concordant; underdosing; overdosing; renal_threshold,no,derived
+discharge_status,Four-level discharge regimen state among paired records,character,none,concordant; underdosing; overdosing; renal_threshold; NA outside paired cohort,no,derived
+transition,Patient-level paired concordance transition,character,none,Maintained concordance; Resolved nonconcordance; Persistent nonconcordance; Newly observed nonconcordance,no,derived
+agent_switch,Different DOAC active ingredients between time points,logical,none,Compared only among paired records,no,derived
+same_agent_adjustment,Dose strength or frequency change with unchanged active ingredient,logical,none,Mutually exclusive with agent_switch,no,derived
+regimen_changed,Any documented DOAC regimen change,logical,none,Agent switching or same-agent adjustment,no,derived
+regimen_change,Three mutually exclusive regimen-change categories,character,none,Agent switching; Same-agent dose/frequency adjustment; Unchanged regimen,no,derived
+crcl_category_changed,Change between the four descriptive CrCl strata,logical,none,Not sufficient alone for patient_criteria_changed,no,derived
+crcl_threshold_crossed,Any applicable drug-specific CrCl decision threshold crossed,logical,none,For switchers evaluate both agents at both assessments,no,derived
+apixaban_scr_changed,Change across SCr >=133 µmol/L with apixaban involved,logical,none,Apixaban at either time point,no,derived
+patient_criteria_changed,Any applicable classification-criterion change,logical,none,Drug-specific CrCl threshold crossing or apixaban serum-creatinine criterion change,no,derived
+combined_pattern,Joint regimen and patient-criteria change pattern,character,none,Regimen change only; Patient-criteria change only; Both changed; Neither changed,no,derived
