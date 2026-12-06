@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated study and software repository."
+type: software
+title: "DOAC concordance in Vietnam: analysis code"
+version: "1.0.0"
+repository-code: "https://github.com/Tran-Anh-Vu/doac-concordance-vietnam"
+authors:
+  - family-names: Tran
+    given-names: Anh Vu
+
+preferred-citation:
+  type: unpublished
+  title: "Admission-to-Discharge Transitions in Direct Oral Anticoagulant Regimen Concordance Among Patients Aged 80 Years or Older with Atrial Fibrillation: A Retrospective Paired Cohort Study from Vietnam"
+  year: 2026
+  notes: "Manuscript submitted to Frontiers in Cardiovascular Medicine (ID 1973164); revised 2 December 2026."
+  authors:
+    - family-names: Hoang
+      given-names: Viet Anh
+    - family-names: Pham
+      given-names: Manh Hung
+    - family-names: Nguyen
+      given-names: Duy Truong
+    - family-names: Dinh
+      given-names: Ngoc Son
+    - family-names: Do
+      given-names: Dao Vu
+    - family-names: Nong
+      given-names: Minh Vuong
+    - family-names: Le
+      given-names: Tuan Minh
+    - family-names: Vu
+      given-names: Hong Phu
+    - family-names: Vu
+      given-names: Van Giap
+    - family-names: Dao
+      given-names: Xuan Co
+    - family-names: Nguyen
+      given-names: Thi Thu Hoai
+    - family-names: Tran
+      given-names: Anh Vu
+    - family-names: Pham
+      given-names: Nguyen Khanh Huyen
+    - family-names: Bui
+      given-names: Thuy Trang
+    - family-names: Nguyen
+      given-names: Dinh Ky
+    - family-names: Nguyen
+      given-names: Tien Minh
+    - family-names: Do
+      given-names: Nguyen Minh Chau
+    - family-names: Do
+      given-names: Dao Phuong Linh
+    - family-names: Tran
+      given-names: Son Hai
